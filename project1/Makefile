@@ -1,6 +1,3 @@
-# COMP 205 - Project 1: Number Analyzer and Bit Calculator
-#   make        -> builds ./analyzer
-#   make clean  -> removes object files and the executable
 
 CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra

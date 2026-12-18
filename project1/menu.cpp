@@ -10,20 +10,12 @@
 #include <cfloat>
 #include "menu.h"
 #include "numbers.h"
-
-/* ======================================================================
- * Input
- * ====================================================================== */
-
 /*
  * read_int - prints a prompt and reads one int with scanf. The return value
  *            of scanf is checked: if the user types letters, extra characters
  *            ("12abc") or a number that does not fit in an int, a warning is
  *            printed, the rest of the line is discarded and the question is
  *            asked again. The program never crashes on bad input.
- * Parameters: prompt - text shown before reading
- *             out    - where the value read is stored (only on success)
- * Returns   : 1 if a valid int was read, 0 on end of input (EOF / Ctrl+D)
  */
 int read_int(const char *prompt, int *out)
 {
@@ -42,7 +34,6 @@ int read_int(const char *prompt, int *out)
             return 0;
         }
 
-        /* discard the rest of the line and note whether it held anything else */
         extra = 0;
         while ((c = getchar()) != '\n' && c != EOF) {
             if (c != ' ' && c != '\t' && c != '\r')
@@ -58,7 +49,7 @@ int read_int(const char *prompt, int *out)
             return 1;
         }
 
-        if (c == EOF)       /* input ended right after the bad value */
+        if (c == EOF)       
             return 0;
     }
 }
@@ -66,10 +57,7 @@ int read_int(const char *prompt, int *out)
 /*
  * read_int_in_range - like read_int, but keeps asking until the value is
  *                     between min and max (inclusive).
- * Parameters: prompt   - text shown before reading
- *             min, max - accepted range
- *             out      - where the value read is stored (only on success)
- * Returns   : 1 if a valid value was read, 0 on end of input
+ 
  */
 int read_int_in_range(const char *prompt, int min, int max, int *out)
 {
@@ -86,26 +74,12 @@ int read_int_in_range(const char *prompt, int min, int max, int *out)
     }
 }
 
-/* ======================================================================
- * Output helpers
- * ====================================================================== */
 
-/*
- * yes_no - converts a 1/0 result into text.
- * Parameters: value - 0 means false, anything else means true
- * Returns   : "yes" or "no" (string literal, must not be modified)
- */
 const char *yes_no(int value)
 {
     return value ? "yes" : "no";
 }
 
-/*
- * print_line - prints a horizontal line made of one character.
- * Parameters: c     - the character to repeat
- *             width - how many times to print it
- * Returns   : nothing
- */
 void print_line(char c, int width)
 {
     int i;
@@ -117,11 +91,6 @@ void print_line(char c, int width)
 
 /*
  * print_int_row - prints one row of the type size table for an integer type.
- * Parameters: type       - name of the type
- *             bytes      - sizeof the type
- *             smin, smax - limits of the signed version
- *             umax       - maximum of the unsigned version (minimum is always 0)
- * Returns   : nothing
  */
 void print_int_row(const char *type, int bytes, long long smin, long long smax,
                    unsigned long long umax)
@@ -136,11 +105,6 @@ void print_int_row(const char *type, int bytes, long long smin, long long smax,
 /*
  * print_float_row - prints one row of the type size table for a floating
  *                   point type. Floating point types have no unsigned version.
- * Parameters: type         - name of the type
- *             bytes        - sizeof the type
- *             max          - largest finite value (the minimum is -max)
- *             min_positive - smallest positive normalized value
- * Returns   : nothing
  */
 void print_float_row(const char *type, int bytes, double max, double min_positive)
 {
@@ -150,10 +114,6 @@ void print_float_row(const char *type, int bytes, double max, double min_positiv
 
 /*
  * print_bits_row - prints a label, a value in decimal and its 32-bit pattern.
- * Parameters: label     - text for the first column
- *             bits      - the bit pattern to show
- *             as_signed - 1: show the decimal value as int, 0: as unsigned int
- * Returns   : nothing
  */
 void print_bits_row(const char *label, unsigned int bits, int as_signed)
 {
@@ -166,14 +126,8 @@ void print_bits_row(const char *label, unsigned int bits, int as_signed)
         printf("%-18s %12u   %s\n", label, bits, bin);
 }
 
-/* ======================================================================
- * Menu
- * ====================================================================== */
-
 /*
  * print_menu - prints the main menu.
- * Parameters: none
- * Returns   : nothing
  */
 void print_menu(void)
 {
@@ -194,8 +148,6 @@ void print_menu(void)
 /*
  * option_type_sizes - menu option 1: prints sizeof and the limits of the
  *                     basic types, using the constants of <climits> and <cfloat>.
- * Parameters: none
- * Returns   : nothing
  */
 void option_type_sizes(void)
 {
@@ -223,8 +175,6 @@ void option_type_sizes(void)
  * option_number_analysis - menu option 2: reads an integer and prints whether
  *                          it is odd/even, positive/negative, prime, perfect
  *                          and a palindrome, plus its digit count and digit sum.
- * Parameters: none
- * Returns   : nothing
  */
 void option_number_analysis(void)
 {
@@ -248,8 +198,6 @@ void option_number_analysis(void)
  * option_base_converter - menu option 3: reads a positive integer and prints
  *                         it in base 2, 8 and 16. The conversions use only
  *                         the >> and & operators (see numbers.cpp).
- * Parameters: none
- * Returns   : nothing
  */
 void option_base_converter(void)
 {
@@ -301,16 +249,15 @@ void option_bit_operations(void)
     print_bits_row("~a", (unsigned int)(~a), 1);
     print_bits_row("~b", (unsigned int)(~b), 1);
 
-    /* Left shift is done on the unsigned copy: shifting a negative int to
-       the left is undefined behaviour in C++17. */
+   
     snprintf(label, sizeof label, "a << %d", shift);
     print_bits_row(label, ua << shift, 1);
 
-    /* Right shift of a signed int is arithmetic on g++: the sign bit is copied. */
+   
     snprintf(label, sizeof label, "a >> %d", shift);
     print_bits_row(label, (unsigned int)(a >> shift), 1);
 
-    /* Right shift of an unsigned int is logical: zeros come in from the left. */
+    
     snprintf(label, sizeof label, "(unsigned)a >> %d", shift);
     print_bits_row(label, ua >> shift, 0);
 
@@ -343,12 +290,6 @@ void option_overflow(void)
     int wrapped;
     unsigned int zero = 0u;
     unsigned int under;
-
-    /* Signed overflow (big + 1 on an int) is UNDEFINED BEHAVIOUR in C++, so a
-       correct program must not do it. To show what the hardware does, the
-       addition is performed in unsigned arithmetic (always defined, modulo
-       2^32) and the resulting bit pattern is converted back to int. On a
-       two's complement machine this gives the same result as big + 1. */
     wrapped = (int)((unsigned int)big + 1u);
 
     printf("\n--- 1) INT_MAX + 1 ---\n");
