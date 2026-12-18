@@ -43,7 +43,7 @@ int read_int(const char *prompt, int *out)
         if (rc != 1 || extra) {
             printf("  Invalid input! Please enter an integer (digits only).\n");
         } else if (value < INT_MIN || value > INT_MAX) {
-            printf("  Out of range! An int must be between %d and %d.\n", INT_MIN, INT_MAX);
+            printf("  Out of range!,must be between %d and %d \n", INT_MIN, INT_MAX);
         } else {
             *out = (int)value;
             return 1;
@@ -70,7 +70,7 @@ int read_int_in_range(const char *prompt, int min, int max, int *out)
             *out = value;
             return 1;
         }
-        printf("  Please enter a value between %d and %d.\n", min, max);
+        printf("enter a value between %d and %d.\n", min, max);
     }
 }
 
@@ -131,10 +131,8 @@ void print_bits_row(const char *label, unsigned int bits, int as_signed)
  */
 void print_menu(void)
 {
-    printf("\n");
-    print_line('=', 48);
-    printf("   NUMBER ANALYZER AND BIT CALCULATOR\n");
-    print_line('=', 48);
+   
+    printf("NUMBER ANALYZER AND BIT CALCULATOR\n");
     printf(" 1. Type size table\n");
     printf(" 2. Number analysis\n");
     printf(" 3. Base converter (2, 8, 16)\n");
